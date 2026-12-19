@@ -157,5 +157,10 @@ export async function onRequest({ request, env }) {
       return new Response(f.body, { headers: { 'content-type': f.headers.get('content-type') || 'image/jpeg', 'cache-control': 'private, max-age=3600' } });
     }
     return json({ error: 'not found' }, 404);
-  } catch (e) { return json({ error: e.user ? e.message : 'Server error' }, e.user ? 400 : 500); }
+  } catch (e) {
+  console.error('GOLDEN FORT API ERROR:', e.message, e.detail || '');
+  return json({
+    error: e.user ? e.message : 'Server error',
+    reference: 'Check Cloudflare Function logs'
+  }, e.user ? 400 : 500);
 }
