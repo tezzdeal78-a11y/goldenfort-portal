@@ -1,0 +1,9 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Install Golden Fort</title><link rel=manifest href=manifest.json><link rel=stylesheet href=style.css></head><body>
+<div class=login><img src=icon-192.png width=96 alt=""><h1>GOLDEN FORT</h1><p>Customer Portal App</p>
+<button class="btn y" id=i style="font-size:20px;padding:18px">📲 DOWNLOAD / INSTALL APP</button>
+<p id=m class=muted></p><a href="/">Open in browser instead →</a></div>
+<script>let p;const m=document.getElementById('m'),b=document.getElementById('i');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e});
+addEventListener('appinstalled',()=>{m.textContent='✅ Installed! Open Golden Fort from your home screen.'});
+b.onclick=async()=>{if(p){p.prompt();await p.userChoice;p=null}else if(/iphone|ipad/i.test(navigator.userAgent))m.textContent='iPhone: tap the Share button, then "Add to Home Screen".';else if(matchMedia('(display-mode: standalone)').matches)m.textContent='App is already installed.';else m.textContent='Open this page in Chrome, then tap the button again (or menu ⋮ → Install app).'};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js');</script></body></html>
